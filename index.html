@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clicktionary - Learn English the Cartoon Way</title>
+    <meta name="description" content="A cartoon-first vocabulary learning web app with quizzes, stories, streaks, rewards, and progress tracking.">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar" aria-label="Primary">
+        <a class="brand" href="#dashboard" data-view-link="dashboard" aria-label="Clicktionary dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M9 14c0-4 3-7 7-7h16c4 0 7 3 7 7v18c0 4-3 7-7 7H16c-4 0-7-3-7-7V14Z" fill="#1b88f5"/>
+              <path d="M15 19c2-4 5-6 9-6s7 2 9 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+              <path d="M18 28h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="18" cy="22" r="2.2" fill="#fff"/>
+              <circle cx="30" cy="22" r="2.2" fill="#fff"/>
+              <path d="M36 33l7 6-5 1-2 5-6-12h6Z" fill="#ff8a1c" stroke="#111827" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>
+            <strong>Clicktionary</strong>
+            <small>Learn English the Cartoon Way</small>
+          </span>
+        </a>
+
+        <nav class="nav-tabs" aria-label="Sections">
+          <button class="nav-tab is-active" type="button" data-view-link="dashboard">Dashboard</button>
+          <button class="nav-tab" type="button" data-view-link="quiz">Quiz</button>
+          <button class="nav-tab" type="button" data-view-link="stories">Stories</button>
+          <button class="nav-tab" type="button" data-view-link="progress">Progress</button>
+        </nav>
+
+        <div class="top-actions" aria-label="Profile and display settings">
+          <div class="level-pill" aria-label="Current level and XP">
+            <span>Level 12</span>
+            <strong>6,450 XP</strong>
+          </div>
+          <button class="icon-button" type="button" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v2m0 14v2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4M3 12h2m14 0h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
+          <button class="icon-button" type="button" id="textToggle" aria-label="Adjust text size" title="Adjust text size">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7V5h10v2M9 5v14m-4 0h8M15 12h6m-3-3v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="icon-button" type="button" id="fontToggle" aria-label="Toggle readable font" title="Toggle readable font">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19V5h6a4 4 0 0 1 0 8H5m6 0 6 6m-2-14h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="avatar-button" type="button" aria-label="Open profile">
+            <span class="avatar-face" aria-hidden="true"></span>
+            <span class="avatar-copy">Maya</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="view is-active" id="dashboard" aria-labelledby="dashboardTitle">
+          <div class="dashboard-grid">
+            <div class="primary-stack">
+              <section class="mission-panel">
+                <div class="mission-copy">
+                  <p class="eyebrow">Today</p>
+                  <h1 id="dashboardTitle">Build a 10-word streak with Click</h1>
+                  <p class="supporting-copy">Cartoon scenes, quick choices, playful hints, and speed bonuses turn every round into a tiny vocabulary win.</p>
+                  <div class="mission-actions">
+                    <button class="primary-button" type="button" data-start-round>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5v14l11-7-11-7Z" fill="currentColor"/>
+                      </svg>
+                      Start round
+                    </button>
+                    <button class="secondary-button" type="button" data-view-link="stories">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v14H7a3 3 0 0 0-3 3V6.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M7 4v14" stroke="currentColor" stroke-width="2"/>
+                      </svg>
+                      Story episode
+                    </button>
+                  </div>
+                </div>
+                <div class="mascot-stage" aria-label="Click mascot celebrating today's mission">
+                  <svg class="mascot-svg" viewBox="0 0 360 300" role="img" aria-labelledby="mascotTitle mascotDesc">
+                    <title id="mascotTitle">Click the vocabulary guide</title>
+                    <desc id="mascotDesc">A cheerful blue cartoon guide points to vocabulary rewards.</desc>
+                    <rect x="20" y="210" width="320" height="42" rx="8" fill="#dff6ff"/>
+                    <path d="M45 210c21-30 47-45 78-45 34 0 57 14 69 42 14-22 37-34 68-34 27 0 45 12 55 37" fill="none" stroke="#9be15d" stroke-width="16" stroke-linecap="round"/>
+                    <circle cx="167" cy="117" r="66" fill="#1b88f5"/>
+                    <path d="M125 122c8 28 28 42 60 42 25 0 44-11 57-32" fill="#fff" opacity=".96"/>
+                    <circle cx="143" cy="112" r="8" fill="#111827"/>
+                    <circle cx="197" cy="112" r="8" fill="#111827"/>
+                    <path d="M150 141c11 10 26 10 38 0" fill="none" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M101 148c-30 15-47 34-51 57" fill="none" stroke="#1b88f5" stroke-width="18" stroke-linecap="round"/>
+                    <path d="M236 144c39 2 62 16 70 42" fill="none" stroke="#1b88f5" stroke-width="18" stroke-linecap="round"/>
+                    <path d="M287 164l36-21-10 40-8-13-18-6Z" fill="#ff8a1c" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M118 212h98l18 50H100l18-50Z" fill="#fff" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M135 230h62" stroke="#25b66a" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M139 248h42" stroke="#ffca3a" stroke-width="7" stroke-linecap="round"/>
+                    <circle cx="273" cy="70" r="23" fill="#ffca3a" stroke="#111827" stroke-width="4"/>
+                    <path d="M263 70h20M273 60v20" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </section>
+
+              <section class="progress-band" aria-labelledby="progressTitle">
+                <div>
+                  <p class="eyebrow">Daily progress</p>
+                  <h2 id="progressTitle">450 XP earned</h2>
+                </div>
+                <div class="progress-meter" aria-label="45 percent to next level">
+                  <span style="width:45%"></span>
+                </div>
+                <div class="metric-row">
+                  <div>
+                    <strong>550 XP</strong>
+                    <span>Next level</span>
+                  </div>
+                  <div>
+                    <strong>8</strong>
+                    <span>Words mastered</span>
+                  </div>
+                  <div>
+                    <strong>5</strong>
+                    <span>Best streak</span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="mode-section" aria-labelledby="modesTitle">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow">Play now</p>
+                    <h2 id="modesTitle">Game modes</h2>
+                  </div>
+                  <span class="fresh-badge">New episode ready</span>
+                </div>
+                <div class="mode-grid">
+                  <button class="mode-card" type="button" data-mode="multiple">
+                    <span class="mode-icon mode-blue" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <path d="M7 7h10M7 12h10M7 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M4 7h.01M4 12h.01M4 17h.01" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <strong>Multiple Choice Quiz</strong>
+                    <span>15 questions - Easy</span>
+                  </button>
+                  <button class="mode-card" type="button" data-mode="visual">
+                    <span class="mode-icon mode-orange" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <path d="M4 5h16v14H4V5Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M7 15l3-4 3 3 2-2 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+                      </svg>
+                    </span>
+                    <strong>Visual Association</strong>
+                    <span>12 scenes - Hard</span>
+                  </button>
+                  <button class="mode-card" type="button" data-mode="blank">
+                    <span class="mode-icon mode-green" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <path d="M5 7h14M5 12h6m2 0h6M5 17h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M11 10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <strong>Fill in the Blank</strong>
+                    <span>10 prompts - Medium</span>
+                  </button>
+                  <button class="mode-card" type="button" data-view-link="stories">
+                    <span class="mode-icon mode-coral" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <path d="M5 5h14v14H5V5Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M16 16l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <strong>Cartoon Story Mode</strong>
+                    <span>The Clumsy Bakery</span>
+                  </button>
+                  <button class="mode-card" type="button" data-mode="spelling">
+                    <span class="mode-icon mode-yellow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <path d="M4 10v4a4 4 0 0 0 4 4h1l4 3v-3h3a4 4 0 0 0 4-4v-4a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <strong>Pronunciation Challenge</strong>
+                    <span>5 min speed run</span>
+                  </button>
+                  <button class="mode-card" type="button" data-mode="memory">
+                    <span class="mode-icon mode-indigo" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <path d="M5 5h6v6H5V5Zm8 0h6v6h-6V5ZM5 13h6v6H5v-6Zm8 0h6v6h-6v-6Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                      </svg>
+                    </span>
+                    <strong>Memory Match</strong>
+                    <span>12 pairs - Medium</span>
+                  </button>
+                </div>
+              </section>
+            </div>
+
+            <aside class="side-stack" aria-label="Achievements and leaderboard">
+              <section class="status-panel">
+                <div class="profile-line">
+                  <span class="large-avatar" aria-hidden="true"></span>
+                  <div>
+                    <p class="eyebrow">Profile</p>
+                    <h2>Maya Chen</h2>
+                  </div>
+                </div>
+                <div class="stat-list">
+                  <div><span>Accuracy</span><strong>86%</strong></div>
+                  <div><span>Words learned</span><strong>1,240</strong></div>
+                  <div><span>Weekly rank</span><strong>#14</strong></div>
+                </div>
+              </section>
+
+              <section class="achievement-panel">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="eyebrow">Rewards</p>
+                    <h2>Achievements</h2>
+                  </div>
+                </div>
+                <ul class="badge-list">
+                  <li>
+                    <span class="badge-medal badge-gold" aria-hidden="true"></span>
+                    <div><strong>5-Streak</strong><span>1.5x multiplier unlocked</span></div>
+                  </li>
+                  <li>
+                    <span class="badge-medal badge-green" aria-hidden="true"></span>
+                    <div><strong>Speed Demon</strong><span>5 fast answers in a row</span></div>
+                  </li>
+                  <li>
+                    <span class="badge-medal badge-blue" aria-hidden="true"></span>
+                    <div><strong>Accuracy Master</strong><span>10/10 correct round</span></div>
+                  </li>
+                </ul>
+              </section>
+
+              <section class="leaderboard-panel">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="eyebrow">Friends</p>
+                    <h2>Leaderboard</h2>
+                  </div>
+                </div>
+                <ol class="leaderboard">
+                  <li><span>Alex</span><strong>2,450</strong></li>
+                  <li class="is-user"><span>You</span><strong>1,890</strong></li>
+                  <li><span>Jordan</span><strong>1,670</strong></li>
+                  <li><span>Samira</span><strong>1,530</strong></li>
+                </ol>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="quiz" aria-labelledby="quizTitle">
+          <div class="game-layout">
+            <section class="game-panel" aria-label="Vocabulary quiz">
+              <div class="game-topline">
+                <div>
+                  <p class="eyebrow" id="gameModeLabel">Multiple Choice Quiz</p>
+                  <h1 id="quizTitle">Question <span id="questionNumber">1</span>/<span id="questionTotal">5</span></h1>
+                </div>
+                <div class="timer-badge" aria-live="polite">
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <circle cx="24" cy="24" r="18"></circle>
+                    <circle id="timerRing" cx="24" cy="24" r="18"></circle>
+                  </svg>
+                  <strong id="timeLeft">15</strong>
+                  <span>sec</span>
+                </div>
+              </div>
+
+              <div class="score-strip" aria-label="Current score">
+                <div><span>Score</span><strong id="scoreValue">0</strong></div>
+                <div><span>Streak</span><strong id="streakValue">0</strong></div>
+                <div><span>Difficulty</span><strong id="difficultyValue">3</strong></div>
+              </div>
+
+              <div class="question-grid">
+                <div class="scene-card" id="quizScene" aria-label="Cartoon clue scene"></div>
+                <div class="question-copy">
+                  <p class="prompt-label" id="promptLabel">What does this word mean?</p>
+                  <h2 id="wordPrompt">Ebullient</h2>
+                  <p id="exampleSentence">The crowd became ebullient when the team scored.</p>
+                  <div class="hint-row">
+                    <button class="hint-button" type="button" id="hintButton">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 18h6M10 22h4M8 11a4 4 0 1 1 8 0c0 2-2 3-2 5h-4c0-2-2-3-2-5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      Hint
+                    </button>
+                    <span id="hintText" aria-live="polite"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="answer-grid" id="answerGrid" aria-label="Answer choices"></div>
+              <div class="feedback-row">
+                <p id="feedbackText" aria-live="polite">Pick the meaning that matches the cartoon scene.</p>
+                <button class="primary-button" type="button" id="nextButton" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Next
+                </button>
+              </div>
+            </section>
+
+            <aside class="game-side" aria-label="Learning details">
+              <section class="mascot-coach">
+                <div class="mini-click" aria-hidden="true"></div>
+                <div>
+                  <p class="eyebrow">Coach</p>
+                  <h2>Click reacts live</h2>
+                  <p id="coachLine">Fast answers add a speed bonus. A 5-answer streak reaches a 1.5x multiplier.</p>
+                </div>
+              </section>
+              <section class="word-details">
+                <p class="eyebrow">Word kit</p>
+                <dl>
+                  <div><dt>Part of speech</dt><dd id="partOfSpeech">Adjective</dd></div>
+                  <div><dt>Origin</dt><dd id="originText">Latin bullire, to bubble</dd></div>
+                  <div><dt>Synonyms</dt><dd id="synonymsText">cheerful, lively</dd></div>
+                  <div><dt>Antonyms</dt><dd id="antonymsText">gloomy, subdued</dd></div>
+                </dl>
+              </section>
+              <section class="grade-panel">
+                <p class="eyebrow">Grade target</p>
+                <div class="grade-meter" aria-label="Current projected grade">
+                  <span id="gradeMarker" style="left:20%"></span>
+                </div>
+                <div class="grade-row">
+                  <span>F</span><span>D</span><span>C</span><span>B</span><span>A</span><span>S</span>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="stories" aria-labelledby="storiesTitle">
+          <div class="story-layout">
+            <section class="story-stage" aria-label="Cartoon story episode">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Story mode</p>
+                  <h1 id="storiesTitle">The Clumsy Bakery</h1>
+                </div>
+                <button class="primary-button" type="button" id="playStory">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7-11-7Z" fill="currentColor"/>
+                  </svg>
+                  Play scene
+                </button>
+              </div>
+              <div class="bakery-scene" aria-label="A cartoon bakery scene showing dexterous and clumsy actions">
+                <svg viewBox="0 0 900 420" role="img" aria-labelledby="bakeryTitle bakeryDesc">
+                  <title id="bakeryTitle">The Clumsy Bakery cartoon</title>
+                  <desc id="bakeryDesc">A baker balances pastries with one hand while flour spills from the other side.</desc>
+                  <rect width="900" height="420" fill="#fff4cf"/>
+                  <rect x="0" y="280" width="900" height="140" fill="#b7efc5"/>
+                  <rect x="70" y="80" width="240" height="210" rx="8" fill="#ff8a1c"/>
+                  <rect x="95" y="112" width="190" height="128" rx="8" fill="#fff" opacity=".92"/>
+                  <path d="M110 145h160M110 182h160M110 219h160" stroke="#1b88f5" stroke-width="8" stroke-linecap="round"/>
+                  <rect x="575" y="95" width="245" height="205" rx="8" fill="#1b88f5"/>
+                  <rect x="604" y="125" width="185" height="95" rx="8" fill="#dff6ff"/>
+                  <path d="M615 250h160" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+                  <circle cx="450" cy="170" r="58" fill="#f7b267" stroke="#111827" stroke-width="5"/>
+                  <path d="M394 143c15-45 84-48 107-4" fill="#fff" stroke="#111827" stroke-width="5"/>
+                  <circle cx="429" cy="169" r="7" fill="#111827"/>
+                  <circle cx="474" cy="169" r="7" fill="#111827"/>
+                  <path d="M430 196c15 10 32 10 47 0" fill="none" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M394 230h113l30 110H360l34-110Z" fill="#fff" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
+                  <path d="M374 244c-70 5-108 28-116 69" fill="none" stroke="#f7b267" stroke-width="20" stroke-linecap="round"/>
+                  <path d="M512 244c82 11 126 35 133 73" fill="none" stroke="#f7b267" stroke-width="20" stroke-linecap="round"/>
+                  <path d="M229 310h116" stroke="#111827" stroke-width="8" stroke-linecap="round"/>
+                  <circle cx="245" cy="292" r="20" fill="#ffca3a" stroke="#111827" stroke-width="4"/>
+                  <circle cx="300" cy="285" r="24" fill="#25b66a" stroke="#111827" stroke-width="4"/>
+                  <path d="M629 307c41 39 86 47 135 25" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+                  <circle cx="703" cy="276" r="26" fill="#fff" opacity=".9"/>
+                  <circle cx="736" cy="300" r="18" fill="#fff" opacity=".85"/>
+                  <path d="M405 254h88" stroke="#ff8a1c" stroke-width="9" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="story-caption" id="storyCaption" aria-live="polite">
+                Nia is dexterous with the pastry tray, but one distracted elbow makes the kitchen look chaotic.
+              </div>
+            </section>
+
+            <aside class="story-side">
+              <section>
+                <p class="eyebrow">Episode words</p>
+                <div class="word-chip-list">
+                  <button type="button" class="word-chip is-active" data-story-word="dexterous">Dexterous</button>
+                  <button type="button" class="word-chip" data-story-word="clumsy">Clumsy</button>
+                  <button type="button" class="word-chip" data-story-word="chaotic">Chaotic</button>
+                  <button type="button" class="word-chip" data-story-word="resilient">Resilient</button>
+                </div>
+                <div class="story-word-card" id="storyWordCard">
+                  <strong>Dexterous</strong>
+                  <span>Skillful with hands or body movement.</span>
+                </div>
+              </section>
+
+              <section>
+                <p class="eyebrow">Comprehension</p>
+                <div class="mini-question">
+                  <p>Which word best describes Nia balancing three pastries?</p>
+                  <button type="button" data-mini-answer="wrong">Chaotic</button>
+                  <button type="button" data-mini-answer="right">Dexterous</button>
+                  <button type="button" data-mini-answer="wrong">Dilapidated</button>
+                  <span id="miniFeedback" aria-live="polite"></span>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="progress" aria-labelledby="progressPageTitle">
+          <div class="progress-layout">
+            <section class="analytics-panel">
+              <p class="eyebrow">Analytics</p>
+              <h1 id="progressPageTitle">Learning path and performance</h1>
+              <div class="analytics-grid">
+                <div class="analytics-tile"><span>7-day retention</span><strong>74%</strong></div>
+                <div class="analytics-tile"><span>Session length</span><strong>18m</strong></div>
+                <div class="analytics-tile"><span>Words learned</span><strong>42</strong></div>
+                <div class="analytics-tile"><span>Perfect rounds</span><strong>6</strong></div>
+              </div>
+              <div class="path-track" aria-label="Learning path">
+                <div class="path-step is-done"><span>1</span><strong>Beginner</strong></div>
+                <div class="path-step is-done"><span>2</span><strong>Elementary</strong></div>
+                <div class="path-step is-current"><span>3</span><strong>Intermediate</strong></div>
+                <div class="path-step"><span>4</span><strong>Advanced</strong></div>
+                <div class="path-step"><span>5</span><strong>Expert</strong></div>
+              </div>
+            </section>
+
+            <section class="grade-table-section">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">Grading</p>
+                  <h2>Performance tiers</h2>
+                </div>
+              </div>
+              <div class="grade-table" role="table" aria-label="Performance tiers">
+                <div role="row"><strong role="cell">S</strong><span role="cell">90-100</span><span role="cell">Perfect Legend</span></div>
+                <div role="row"><strong role="cell">A</strong><span role="cell">80-89</span><span role="cell">Vocabulary Star</span></div>
+                <div role="row"><strong role="cell">B</strong><span role="cell">70-79</span><span role="cell">Word Warrior</span></div>
+                <div role="row"><strong role="cell">C</strong><span role="cell">60-69</span><span role="cell">Learning Scholar</span></div>
+                <div role="row"><strong role="cell">D</strong><span role="cell">50-59</span><span role="cell">Curious Learner</span></div>
+              </div>
+            </section>
+
+            <section class="focus-panel">
+              <p class="eyebrow">Recommendations</p>
+              <h2>Words to revisit</h2>
+              <div class="focus-list">
+                <div><strong>Dilapidated</strong><span>Needs context practice</span></div>
+                <div><strong>Ebullient</strong><span>Fast recognition improving</span></div>
+                <div><strong>Resilient</strong><span>Pronunciation due today</span></div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
